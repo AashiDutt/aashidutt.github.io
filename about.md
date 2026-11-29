@@ -46,7 +46,7 @@ I am a **[Google Developer Expert in AI](https://developers.google.com/profile/u
 - Recognised as a [Google Developer Expert](https://developers.google.com/profile/u/AashiDutt) in AI
 - [Featured at Google I/O 2024](https://www.youtube.com/watch?v=b4Gs-taU0Tk) for contributions to the open-source AI ecosystem
 - Project featured in Google's official [Gemma cookbook](https://github.com/google-gemini/gemma-cookbook/tree/main/Gemma/Gemma-on-Android)
-- Research paper reviewer, IEEE Access
+- Research paper reviewer, [IEEE Access](https://www.webofscience.com/wos/author/record/NMK-5454-2025)
 - 3× Kaggle Expert — notebooks, datasets and discussion
 - Qwen and Adaptation ambassador
 - Lead organiser, ML Chandigarh
