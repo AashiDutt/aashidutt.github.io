@@ -1,45 +1,416 @@
 ---
-layout: default
-title: Home
+layout: null
 ---
-<main id="main" class="site-main">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aashi Dutt — AI Technical Writer &amp; Researcher</title>
+<meta name="description" content="AI technical writer and researcher. 170+ developer tutorials, architecture deep-dives and reproducible benchmarks across agent memory, inference optimisation and frontier models. Google Developer Expert in AI.">
+<link rel="canonical" href="https://aashidutt.github.io/">
+<link rel="icon" href="/assets/images/favicon.ico">
+<meta name="theme-color" content="#13141A">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Aashi Dutt">
+<meta property="og:title" content="Aashi Dutt — AI Technical Writer &amp; Researcher">
+<meta property="og:description" content="AI technical writer and researcher. 170+ developer tutorials, architecture deep-dives and reproducible benchmarks across agent memory, inference optimisation and frontier models. Google Developer Expert in AI.">
+<meta property="og:url" content="https://aashidutt.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@aashidutt">
+<meta name="twitter:creator" content="@aashidutt">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+img{max-width:100%}
 
-{% if page.url == "/" %}
-<div class="hero inner">
-    <p class="hero-text">{{ site.author.greetings }}</p>
-</div>        
-{% endif %}
+/* Layout: newspaper masthead with portrait, one lead story, a figures panel with a cumulative output chart,
+   then desks — Mem0, Substack, contents, the full index, the record, the stage.
+   Committed single-theme: this edition is printed at night. Every colour is set explicitly. */
+:root{
+  --ground:#13141A; --raised:#191B22; --sunken:#0E0F14;
+  --fg:#ECEAE4; --fg-2:#A7A69F; --fg-3:#6F6E69;
+  --rule:#2A2C35; --brass:#C9A86A; --brass-dim:#8A7442; --sage:#86A79A;
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
+  --body:"Inter",system-ui,-apple-system,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
+.in{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.rule{border-bottom:1px solid var(--rule)}
+.kicker{font-size:.67rem;font-weight:600;letter-spacing:.19em;text-transform:uppercase;color:var(--brass)}
+.kicker.s{color:var(--sage)}
 
-{% if page.url == "/" %}
-<!-- Featured Posts Section -->
-<div id="featured-posts" class="featured-posts">
-    <div class="featured-title" style="font-size: 2rem; font-weight: bold; color: #333; text-align: left; margin-bottom: 1.5rem; padding-left: 2rem;">
-        Featured Projects
-    </div>
-    {% for post in site.posts limit: 4 %}
-    {% if post.featured == true %}
-    {% include featuredbox.html %}
-    {% endif %}
-    {% endfor %}
-</div>
-{% endif %}
+/* masthead */
+.mast{background:var(--sunken);border-bottom:1px solid var(--rule)}
+.mast .in{padding-block:34px 26px;text-align:center}
+.mast .over{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3);margin-bottom:18px}
+.mast h1{font-family:var(--display);font-weight:300;font-size:clamp(2.6rem,8vw,5.3rem);line-height:.95;letter-spacing:-.025em;margin:0}
+.mast h1 em{font-style:italic;color:var(--brass)}
+.mast .under{margin:18px auto 0;max-width:62ch;color:var(--fg-2);font-size:.95rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding-block:12px}
+.mast nav{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:20px}
+.mast nav a{font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-2);padding-bottom:3px;border-bottom:1px solid transparent}
+.mast nav a:hover{color:var(--brass);border-color:var(--brass-dim)}
 
-<!-- Pagination -->
-<div class="post-feed inner">
-    {% if page.url == "/" %}
-    <div class="post-feed-title" style="font-size: 2rem; font-weight: bold; color: #333; text-align: left; margin-bottom: 1.5rem; padding-left: 2rem;">
-        Latest Articles
+/* lead */
+.lead .in{padding-block:52px;display:grid;grid-template-columns:1.6fr 1fr;gap:58px}
+@media(max-width:900px){.lead .in{grid-template-columns:1fr;gap:38px;padding-block:38px}}
+.lead h2{font-family:var(--display);font-weight:400;font-size:clamp(1.75rem,3.6vw,2.7rem);line-height:1.12;letter-spacing:-.02em;margin:12px 0 0;text-wrap:balance}
+.lead .byline{margin:14px 0 0;font-size:.82rem;color:var(--fg-3);letter-spacing:.04em}
+.lead .byline b{color:var(--fg-2);font-weight:500}
+.lead .drop{margin:20px 0 0;font-size:1.04rem;color:var(--fg-2);max-width:56ch}
+.lead .drop::first-letter{font-family:var(--display);font-size:3.1rem;line-height:.78;float:left;padding:6px 10px 0 0;color:var(--brass);font-weight:400}
+.quote{border-left:2px solid var(--brass-dim);padding:4px 0 4px 20px;margin:26px 0 0;font-family:var(--display);font-style:italic;font-weight:300;font-size:1.26rem;line-height:1.42;color:var(--fg)}
+.quote cite{display:block;font-family:var(--body);font-style:normal;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--fg-3);margin-top:12px}
+.quote cite a{color:var(--brass);border-bottom:1px solid var(--brass-dim)}
+.sidebar{display:flex;flex-direction:column;gap:20px;min-width:0}
+.box{background:var(--raised);border:1px solid var(--rule);padding:19px 18px}
+.box h3{margin:10px 0 14px;font-family:var(--display);font-weight:400;font-size:1.2rem;letter-spacing:-.01em}
+.box dl{margin:0;display:flex;flex-direction:column;gap:10px}
+.box dl>div{display:flex;justify-content:space-between;gap:14px;align-items:baseline;border-bottom:1px dotted var(--rule);padding-bottom:8px}
+.box dl>div:last-child{border:0;padding:0}
+.box dt{font-size:.83rem;color:var(--fg-2)}
+.box dd{margin:0;font-family:var(--display);font-size:1.35rem;font-weight:400;color:var(--brass);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chartwrap{margin-top:16px;border-top:1px solid var(--rule);padding-top:14px}
+.chartwrap p{margin:10px 0 0;font-size:.74rem;color:var(--fg-3);line-height:1.5}
+svg{display:block;width:100%;height:auto}
+
+/* desks */
+.desk .in{padding-block:50px}
+.secthead{display:flex;align-items:baseline;justify-content:space-between;gap:18px;border-top:2px solid var(--brass-dim);padding-top:12px;margin-bottom:24px}
+.secthead h2{font-family:var(--display);font-weight:400;font-size:1.65rem;margin:0;letter-spacing:-.01em}
+.secthead span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);white-space:nowrap}
+
+/* numbered list (mem0) */
+.numbered{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+@media(max-width:800px){.numbered{grid-template-columns:1fr;gap:0}}
+.numbered li{border-bottom:1px solid var(--rule)}
+.numbered a{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:baseline;padding:13px 0;transition:color .15s}
+.numbered a:hover{color:var(--brass)}
+.numbered .n{font-family:var(--display);font-size:.95rem;color:var(--brass-dim);font-variant-numeric:tabular-nums}
+.numbered .t{font-family:var(--display);font-size:1.12rem;line-height:1.3;min-width:0}
+.numbered .t i{display:block;font-style:normal;font-family:var(--body);font-size:.68rem;letter-spacing:.11em;text-transform:uppercase;color:var(--fg-3);margin-top:5px}
+.deskintro{margin:0 0 22px;color:var(--fg-2);font-size:.92rem;max-width:68ch}
+
+/* contents cards */
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule)}
+@media(max-width:880px){.cols3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cols3{grid-template-columns:1fr}}
+.art{background:var(--ground);padding:20px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:background .18s}
+.art:hover{background:var(--raised)}
+.art h3{font-family:var(--display);font-weight:400;font-size:1.2rem;line-height:1.24;margin:4px 0 0;letter-spacing:-.01em}
+.art:hover h3{color:var(--brass)}
+.art p{margin:0;font-size:.85rem;color:var(--fg-2);line-height:1.52}
+.art .foot{margin-top:auto;padding-top:8px;font-size:.66rem;letter-spacing:.11em;text-transform:uppercase;color:var(--fg-3)}
+
+/* full index */
+.idxlist{list-style:none;margin:4px 0 0;padding:0;columns:3;column-gap:38px}
+@media(max-width:860px){.idxlist{columns:2;column-gap:28px}}
+@media(max-width:560px){.idxlist{columns:1}}
+.idxlist li{break-inside:avoid;margin-bottom:9px}
+.idxlist a{display:block;font-size:.88rem;line-height:1.4;color:var(--fg-2);border-bottom:1px solid transparent;padding-bottom:2px}
+.idxlist a:hover{color:var(--brass);border-color:var(--brass-dim)}
+.idxlist i{font-style:normal;font-size:.62rem;letter-spacing:.11em;text-transform:uppercase;color:var(--fg-3);margin-left:7px}
+
+/* record / stage */
+.body2 .in{padding-block:50px;display:grid;grid-template-columns:1fr 1fr;gap:60px}
+@media(max-width:860px){.body2 .in{grid-template-columns:1fr;gap:46px}}
+.entries{list-style:none;margin:0;padding:0}
+.entries>li{padding:15px 0;border-bottom:1px solid var(--rule)}
+.entries>li:first-child{padding-top:0}
+.entries .when{font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--fg-3)}
+.entries .when b{color:var(--brass-dim);font-weight:600}
+.entries h4{font-family:var(--display);font-weight:400;font-size:1.16rem;margin:5px 0 0;letter-spacing:-.005em}
+.entries h4 span{color:var(--brass);font-style:italic}
+.entries ul{margin:9px 0 0;padding-left:17px;font-size:.86rem;color:var(--fg-2);display:flex;flex-direction:column;gap:4px}
+.entries ul li{padding:0;border:0}
+.entries ul li::marker{color:var(--brass-dim)}
+.entries p{margin:5px 0 0;font-size:.86rem;color:var(--fg-2)}
+.entries a.src{color:var(--brass);border-bottom:1px solid var(--brass-dim);font-size:.82rem}
+
+/* colophon */
+.colo{background:var(--sunken);border-top:1px solid var(--rule)}
+.colo .in{padding-block:46px 54px;display:grid;grid-template-columns:1.4fr 1fr;gap:44px;align-items:start}
+@media(max-width:760px){.colo .in{grid-template-columns:1fr;gap:30px}}
+.colo h2{font-family:var(--display);font-weight:300;font-size:clamp(1.6rem,3.4vw,2.3rem);letter-spacing:-.02em;margin:0 0 12px;max-width:26ch;text-wrap:balance}
+.colo p{margin:0;color:var(--fg-2);font-size:.93rem;max-width:50ch}
+.colo .mail{display:inline-block;margin-top:16px;font-family:var(--display);font-size:1.3rem;color:var(--brass);border-bottom:1px solid var(--brass-dim);padding-bottom:2px;word-break:break-all}
+.social{display:flex;flex-direction:column;gap:0}
+.social a{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:.88rem;color:var(--fg-2)}
+.social a:hover{color:var(--brass)}
+.social a i{font-style:normal;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3)}
+.imprint{border-top:1px solid var(--rule);margin-top:34px;padding-top:18px;font-size:.68rem;letter-spacing:.11em;text-transform:uppercase;color:var(--fg-3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+<header class="mast"><div class="in">
+  <div class="over"><span>Agent memory</span><span>·</span><span>Inference optimisation</span><span>·</span><span>Frontier models</span><span>·</span><span>170+ pieces in print</span></div>
+  <h1>Aashi <em>Dutt</em></h1>
+  <p class="under">AI technical writer and researcher. I take a model the week it ships, build something real with it, benchmark what it actually does, and write the piece a developer can follow.</p>
+  <nav><a href="#lead">The lead</a><a href="#mem0">Work</a><a href="#substack">Substack</a><a href="#contents">Writing</a><a href="#record">Record</a><a href="#stage">On stage</a><a href="#index">Full index</a><a href="#colophon">Contact</a></nav>
+</div></header>
+
+<section class="lead rule" id="lead"><div class="in">
+  <article>
+    <span class="kicker">The lead · Agent memory</span>
+    <h2>Context compression, and the 97% nobody was measuring</h2>
+    <p class="byline">By <b>Aashi Dutt</b> · written as Senior Technical Content Writer &amp; AI Researcher at <b>Mem0</b></p>
+    <p class="drop">The flagship breakdown of how persistent memory layers change the economics of long-context agents — written with the engineering team, shipped with the notebooks that reproduce every figure, and read 90,000 times. The follow-up thread took 48k impressions and started an argument worth having about where context actually belongs.</p>
+    <blockquote class="quote">Offloading the long-context window to a persistent memory layer cut Claude Code&rsquo;s memory footprint by 97% and reasoning-token cost by 8×. Both numbers shipped with the notebook.
+      <cite><a href="https://mem0.ai/blog/how-mem0-cut-claude-code-s-memory-footprint-by-97">Read the benchmark →</a></cite></blockquote>
+  </article>
+  <aside class="sidebar">
+    <div class="box">
+      <span class="kicker s">Standing figures</span>
+      <h3>The record so far</h3>
+      <dl>
+        <div><dt>Tutorials &amp; deep dives published</dt><dd>170+</dd></div>
+        <div><dt>Keynotes &amp; workshops delivered</dt><dd>50+</dd></div>
+        <div><dt>Reads on the flagship piece</dt><dd>90k</dd></div>
+        <div><dt><a href="https://mem0.ai/blog/how-we-cut-vector-search-latency-by-70x" style="border-bottom:1px solid var(--brass-dim)">Vector-retrieval speed-up, measured</a></dt><dd>70×</dd></div>
+      </dl>
+      <div class="chartwrap">
+        <svg viewBox="0 0 320 172" role="img" aria-label="Cumulative published tutorials rising from 3 in the third quarter of 2024 to 100 by the fourth quarter of 2026">
+          <title>Cumulative published pieces, 2024–2026</title>
+          <g stroke="#2A2C35" stroke-width="1">
+            <line x1="28" y1="12" x2="312" y2="12"></line>
+            <line x1="28" y1="72" x2="312" y2="72"></line>
+            <line x1="28" y1="132" x2="312" y2="132"></line>
+          </g>
+          <g fill="#6F6E69" font-family="Inter,sans-serif" font-size="9.5" text-anchor="end">
+            <text x="22" y="15.5">100</text><text x="22" y="75.5">50</text><text x="22" y="135.5">0</text>
+          </g>
+          <path d="M28,128.4 L59.6,127.2 L91.1,112.8 L122.7,96 L154.2,75.6 L185.8,54 L217.3,31.2 L248.9,18 L280.4,15.6 L312,12 L312,132 L28,132 Z" fill="#C9A86A" fill-opacity="0.15"></path>
+          <path d="M28,128.4 L59.6,127.2 L91.1,112.8 L122.7,96 L154.2,75.6 L185.8,54 L217.3,31.2 L248.9,18 L280.4,15.6 L312,12" fill="none" stroke="#C9A86A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"></path>
+          <circle cx="312" cy="12" r="3" fill="#C9A86A"></circle>
+          <g fill="#6F6E69" font-family="Inter,sans-serif" font-size="9.5">
+            <text x="28" y="152">2024</text>
+            <text x="122" y="152">2025</text>
+            <text x="249" y="152">2026</text>
+          </g>
+        </svg>
+        <p>Cumulative tutorials, guides and benchmark reports with a public link — DataCamp, Turing College and Weights &amp; Biases. Mem0 and Substack work sits on top of this.</p>
+      </div>
     </div>
-    {% endif %}
-    <div class="post-feed inner-wide">
-        {% for post in paginator.posts %}
-            {% include postbox.html %}
-        {% endfor %}
+    <div class="box">
+      <span class="kicker s">On the masthead</span>
+      <h3>Credentials</h3>
+      <dl>
+        <div><dt><a href="https://developers.google.com/profile/u/AashiDutt" style="border-bottom:1px solid var(--brass-dim)">Google Developer Expert in AI</a></dt><dd>GDE</dd></div>
+        <div><dt>Reviewer, IEEE Access</dt><dd>&mdash;</dd></div>
+        <div><dt><a href="https://www.kaggle.com/aashidutt3" style="border-bottom:1px solid var(--brass-dim)">Kaggle Expert</a></dt><dd>3×</dd></div>
+        <div><dt>MS Computer Science (AI), Georgia Tech</dt><dd>2026</dd></div>
+      </dl>
     </div>
-</div>
-<!-- Pagination-->
-{% include pagination.html %}
-{% if site.mailchimp_url %}
-    {% include newsletter-box.html %}
-{% endif %}
-</main>
+  </aside>
+</div></section>
+
+<section class="desk rule" id="mem0"><div class="in">
+  <div class="secthead"><h2>The Mem0 desk</h2><span>Mem0 · Mar — Oct 2026</span></div>
+  <p class="deskintro">Agent memory, context compaction and the economics of long context — written alongside the engineering team, with reproducible benchmarks attached. Everything published under my byline:</p>
+  <ol class="numbered">
+    <li><a href="https://mem0.ai/blog/what-is-memory-staleness-in-ai-causes-risks-solutions"><span class="n">01</span><span class="t">What is memory staleness in AI? Causes, risks and solutions<i>Product · Aug 2026</i></span></a></li>
+    <li><a href="https://mem0.ai/blog/stale-ai-agent-memory-and-how-mem0-dream-fixes-it"><span class="n">02</span><span class="t">Stale agent memory, and how Mem0 Dream fixes it<i>Engineering · Aug 2026</i></span></a></li>
+    <li><a href="https://mem0.ai/blog/reasoning-tokens-and-memory-8x-cost-reduction-test"><span class="n">03</span><span class="t">Reasoning tokens and memory: an 8× cost-reduction test<i>Research · Jul 2026</i></span></a></li>
+    <li><a href="https://mem0.ai/blog/how-we-cut-vector-search-latency-by-70x"><span class="n">04</span><span class="t">How we cut vector-search latency by 70×<i>Engineering · Jul 2026</i></span></a></li>
+    <li><a href="https://mem0.ai/blog/beyond-agents.md-shared-memory-for-coding-agents-across-services-and-repos"><span class="n">05</span><span class="t">Beyond AGENTS.md: shared memory for coding agents across services and repos<i>Engineering · Jul 2026</i></span></a></li>
+    <li><a href="https://mem0.ai/blog/how-mem0-cut-claude-code-s-memory-footprint-by-97"><span class="n">06</span><span class="t">How Mem0 cut Claude Code&rsquo;s memory footprint by 97%<i>Engineering · Jul 2026</i></span></a></li>
+    <li><a href="https://mem0.ai/blog/kimi-k3-tutorial-build-a-vision-coding-agent-with-persistent-memory"><span class="n">07</span><span class="t">Kimi K3: building a vision coding agent with persistent memory<i>Research · Jul 2026</i></span></a></li>
+    <li><a href="https://mem0.ai/blog/mem0-s-infer-true-vs-infer-false-the-fact-your-ai-support-bot-forgot"><span class="n">08</span><span class="t">infer=True vs infer=False: the fact your support bot forgot<i>Product · Jul 2026</i></span></a></li>
+    <li><a href="https://mem0.ai/blog/mem0-claude-connector-persistent-memory-across-every-chat"><span class="n">09</span><span class="t">Mem0 Claude Connector: persistent memory across every chat<i>Product · Jul 2026</i></span></a></li>
+    <li><a href="https://mem0.ai/blog/6-techniques-to-cut-ai-agent-memory-cost-beyond-basic-retrieval"><span class="n">10</span><span class="t">Six techniques to cut AI-agent memory cost, beyond basic retrieval<i>Research · May 2026</i></span></a></li>
+    <li><a href="https://mem0.ai/blog/the-2026-token-optimization-playbook-cut-ai-agent-memory-costs-3%E2%80%934x"><span class="n">11</span><span class="t">The 2026 token-optimisation playbook: cutting agent memory costs 3–4×<i>Research · May 2026</i></span></a></li>
+  </ol>
+</div></section>
+
+<section class="desk rule" id="substack"><div class="in">
+  <div class="secthead"><h2>Written independently</h2><span><a href="https://aashidutt.substack.com/" style="color:var(--brass)">aashidutt.substack.com →</a></span></div>
+  <div class="cols3">
+    <a class="art" href="https://aashidutt.substack.com/p/serving-diffusion-step-by-step-on"><span class="kicker">Substack · Inference</span><h3>Serving diffusion step by step on TorchTPU</h3><p>Step-level serving for Stable Diffusion 3.5 on TPU v5e — how batching, scheduling and a guidance cutoff move wait time against image quality.</p><span class="foot">Substack</span></a>
+    <a class="art" href="https://aashidutt.substack.com/p/llms-as-judges-measuring-bias-hinting"><span class="kicker">Substack · Evaluation</span><h3>LLMs as judges: bias, hinting effects and tier preferences</h3><p>If you use LLMs to score other LLMs, you hit bias immediately. Measuring how much, and which way it leans.</p><span class="foot">Substack · with Sayak</span></a>
+    <a class="art" href="https://medium.com/@aashi-dutt3"><span class="kicker">Medium</span><h3>Essays and notes on Medium</h3><p>Longer-form writing under the generative-AI publications, plus paper-reading notes from the ML Chandigarh sessions.</p><span class="foot">Medium</span></a>
+  </div>
+</div></section>
+
+<section class="desk rule" id="contents"><div class="in">
+  <div class="secthead"><h2>Contents</h2><span>Selected from 170+</span></div>
+  <div class="cols3">
+    <a class="art" href="https://www.datacamp.com/tutorial/mcp-model-context-protocol"><span class="kicker">Protocols</span><h3>An MCP server that reviews your pull requests</h3><p>Claude Desktop reads the GitHub diff and writes the review into Notion. First result on Google for the protocol.</p><span class="foot">DataCamp · Project</span></a>
+    <a class="art" href="https://www.datacamp.com/blog/attention-residuals-explained"><span class="kicker">Papers</span><h3>Attention residuals, explained</h3><p>What Kimi&rsquo;s paper proposes, and where it stands against the architectures it competes with.</p><span class="foot">DataCamp · Deep dive</span></a>
+    <a class="art" href="https://www.datacamp.com/tutorial/sam2-fine-tuning"><span class="kicker">Vision</span><h3>Fine-tuning SAM 2 on chest CT</h3><p>Annotation through evaluation on medical volumes, with the failure cases left in where they belong.</p><span class="foot">DataCamp · Research</span></a>
+    <a class="art" href="https://www.datacamp.com/tutorial/agent-development-kit-adk"><span class="kicker">Agents</span><h3>A travel planner that argues with itself</h3><p>Google ADK and A2A: three independent FastAPI agents, one host orchestrating them.</p><span class="foot">DataCamp · Project</span></a>
+    <a class="art" href="https://www.datacamp.com/tutorial/transformers-v5-tokenization"><span class="kicker">Internals</span><h3>Tokenization in Transformers v5</h3><p>The rewrite, the assumptions it breaks, and how to migrate without silent drift.</p><span class="foot">DataCamp · Internals</span></a>
+    <a class="art" href="https://www.datacamp.com/tutorial/sam3-tutorial-segment-everything-3-build-a-privacy-filter"><span class="kicker">Vision</span><h3>SAM 3, turned into a privacy filter</h3><p>Segment-everything doing something useful: automatic face and plate redaction on video.</p><span class="foot">DataCamp · Project</span></a>
+    <a class="art" href="https://www.turingcollege.com/blog/context-engineering-guide"><span class="kicker">Guides</span><h3>Context engineering, in practice</h3><p>What actually goes in the window, in what order, and why the order matters.</p><span class="foot">Turing College · Guide</span></a>
+    <a class="art" href="https://wandb.ai/aashi/intelligent%20document%20processing%20(IDP)/reports/Untitled-Report--VmlldzoxNTUzMjczMQ"><span class="kicker">Benchmarks</span><h3>Intelligent document processing, evaluated</h3><p>An end-to-end IDP evaluation written up as a Weights &amp; Biases report, with the runs attached.</p><span class="foot">Weights &amp; Biases</span></a>
+    <a class="art" href="https://www.datacamp.com/blog/edge-ai"><span class="kicker">Essay</span><h3>Edge AI</h3><p>Why inference keeps moving onto the device, and what that costs the people building for it.</p><span class="foot">DataCamp · Essay</span></a>
+  </div>
+
+</div></section>
+
+<section class="body2 rule"><div class="in">
+  <div id="record">
+    <div class="secthead"><h2>The record</h2></div>
+    <ul class="entries">
+      <li><span class="when">Mar 2026 — Oct 2026</span><h4>Senior Technical Content Writer &amp; AI Researcher <span>Mem0</span></h4>
+        <ul><li>80+ articles on agent memory, context compaction and LLM optimisation</li><li>Flagship context-compression breakdown: 90k+ reads, 48k+ impressions on X</li><li>Benchmarks showing a 97% memory cut in Claude Code and 70× faster retrieval</li><li>Co-authored experiment-driven work with Docker, ScyllaDB and Hugging Face</li></ul></li>
+      <li><span class="when">Aug 2024 — <b>Present</b> · contract</span><h4>AI Technical Writer <span>DataCamp</span></h4>
+        <ul><li>100+ tutorials across frontier LLMs, agent frameworks and multimodal models</li><li>Prompt caching, speculative decoding, vLLM and quantisation, with numbers</li></ul></li>
+      <li><span class="when">Nov 2020 — Dec 2022</span><h4>Founding AI Engineer <span>MedEnGauge Healthcare</span></h4>
+        <ul><li>Real-time on-device health anomaly detection, pipeline through to inference</li><li>Owned model specs from stakeholder requirements; mentored research interns</li></ul></li>
+      <li><span class="when">Jul — Oct 2020</span><h4>IoT Intern <span>SenseGrass, France</span></h4>
+        <ul><li>NPK soil sensor across 20+ parameters; pitched in rounds that closed €200k seed</li></ul></li>
+    </ul>
+    <div class="secthead" style="margin-top:34px"><h2>Education</h2></div>
+    <ul class="entries">
+      <li><span class="when">Concluded 2026</span><h4>MS Computer Science, AI specialisation <span>Georgia Tech</span></h4></li>
+      <li><span class="when">2020</span><h4>B.Tech, Electronics &amp; Communication <span>Kurukshetra University</span></h4></li>
+      <li><span class="when">2019</span><h4>Deep Technology Bootcamp <span>MIT</span></h4></li>
+    </ul>
+  </div>
+  <div id="stage">
+    <div class="secthead"><h2>On stage</h2><span>50+ delivered</span></div>
+    <ul class="entries">
+      <li><span class="when">Google I/O 2024 · Featured</span><h4>Developing for Indic languages</h4><p>Gemma and Navarasa, on the I/O stage. <a class="src" href="https://www.youtube.com/watch?v=b4Gs-taU0Tk">Watch →</a></p></li>
+      <li><span class="when">DevFest Nagpur &amp; Baroda · 2024</span><h4>Unveiling the mysteries of large language models</h4><p><a class="src" href="https://github.com/AashiDutt/Talks-and-Presentations">Slides →</a></p></li>
+      <li><span class="when">Saarland University, Germany</span><h4>Harnessing the powers of Gemini</h4></li>
+      <li><span class="when">TFUG Islamabad</span><h4>LoRA, line by line — paper reading club</h4></li>
+      <li><span class="when">Build with AI roadshow</span><h4>Doha · Bangalore · GIFT City · Agadir</h4><p><a class="src" href="https://www.youtube.com/watch?v=zEkukCuM8s8">GDG Dhaka recording →</a></p></li>
+      <li><span class="when">Standing</span><h4>Lead organiser, <span>MLChandigarh</span></h4><p>Community workshops and paper-reading sessions. Also Qwen &amp; Adaptation ambassador, and featured in Google&rsquo;s official <a class="src" href="https://github.com/google-gemini/gemma-cookbook/tree/main/Gemma/Gemma-on-Android">Gemma cookbook</a>.</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="desk rule" id="index"><div class="in">
+  <div class="secthead"><h2>The full index</h2><span>99 pieces · every one published</span></div>
+  <p class="deskintro">Everything with a public link, from Edge AI in August 2024 to last week. DataCamp tutorials and blog pieces, Turing College guides, and the Weights &amp; Biases benchmark reports.</p>
+  <ul class="idxlist">
+<li><a href="https://www.datacamp.com/blog/edge-ai">Edge AI<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/sam2-fine-tuning">Fine-tuning SAM 2 for chest-CT segmentation<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/llama-gradio-app">Llama 3.2 multimodal Gradio app<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/qwen-coder-2-5">Qwen 2.5 Coder review assistant<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/rstar-math">Microsoft rStar-Math<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/gemini-2-0-flash-large-documents">Gemini 2.0 Flash for large documents<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/paligemma-2-mix">PaliGemma 2 Mix<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/claude-3-7-sonnet-api">Claude 3.7 Sonnet API demo<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/claude-code">Claude Code<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/phi-4-microsoft">Phi-4 multimodal<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/qwq-32b-ollama">Qwen QwQ-32B on Ollama<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/mcp-model-context-protocol">Model Context Protocol, hands on<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/chainlit">Chainlit<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/langmanus">LangManus<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/deepseek-v3-0324">DeepSeek V3 (0324)<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/llama-4-vllm">Llama 4 with vLLM<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/agent-development-kit-adk">Google ADK with A2A<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/blog/a2a-agent2agent">Agent2Agent (A2A)<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/o3-api">OpenAI o3 API<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/o4-mini-api">OpenAI o4-mini API<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/qwen3-ollama">Running Qwen 3 locally with Ollama<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/qwen-agent">Qwen Agent<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/openai-codex">OpenAI Codex<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/google-jules">Google Jules<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/gemma-3n">Gemma 3n on Android<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/mistral-agents-api">Mistral Agents API<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/gemini-diffusion">Gemini Diffusion<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/magistral-mistral">Magistral Small<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/gemini-cli">Gemini CLI<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/grok-4-examples">Grok 4<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/kimi-k2">Kimi K2<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/voxtral-mistral">Voxtral<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/qwen-code">Qwen 3 Coder<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/deep-agents">Deep Agents<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/xbai-o4">xBai o4<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/gpt-oss-ollama">gpt-oss on Ollama<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/blog/gpt-5-examples">GPT-5, five worked examples<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/jan-v1">Jan v1<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/gemma-3-270m">Gemma 3 270M<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/deepseek-v3-1">DeepSeek V3.1<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/qwen3-next">Qwen 3 Next<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/perplexity-search-api-tutorial">Perplexity Search API<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/openai-agentkit-tutorial">OpenAI AgentKit<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/gemini-2-5-computer-use-guide">Gemini 2.5 computer use<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/n8n-workflow-builder-tutorial">n8n AI workflow builder<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/chatgpt-atlas-guide">ChatGPT Atlas<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/deepseek-ocr-hands-on-guide">DeepSeek OCR, hands on<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/claude-skills">Claude Skills<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/qwen-image-edit-2509-tutorial">Qwen-Image Edit 2509<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/google-adk-visual-agent-builder-tutorial-with-demo-project">Google ADK Visual Agent Builder<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/langchain-v1">LangChain v1<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/langsmith-agent-builder-tutorial">LangSmith Agent Builder<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/google-antigravity-tutorial">Google Antigravity<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/sam3-tutorial-segment-everything-3-build-a-privacy-filter">SAM 3: building a privacy filter<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/flux2-tutorial">FLUX.2<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/deepseek-v3-2-speciale-tutorial">DeepSeek V3.2 Speciale<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/mistral-large-3-tutorial">Mistral Large 3 API<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/gpt-5-2-project">GPT-5.2<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/nemotron-3-nano-tutorial">NVIDIA Nemotron 3 Nano<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/gemini-3-flash-tutorial">Gemini 3 Flash<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/qwen-image-2512-tutorial">Qwen-Image 2512<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/blog/deepseek-mhc">DeepSeek&#x27;s mHC<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/transformers-v5-tokenization">Tokenization in Transformers v5<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/claude-code-2-1-guide">Claude Code 2.1<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/flux-2-klein-tutorial">FLUX.2 Klein<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/glm-image-tutorial">GLM Image<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/kimi-k2-agent-swarm-guide">Kimi K2.5 agent swarms<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/openclaw-ollama-tutorial">Openclaw with Ollama<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/deep-seek-ocr-2-tutorial">DeepSeek OCR 2<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/kimi-claw-tutorial">KimiClaw<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/mercury-2-tutorial">Mercury 2<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/qwen-3-5-small-models-tutorial">Qwen 3.5 small models<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/gpt-5-4-computer-use-tutorial">GPT-5.4 computer use<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/google-workspace-cli">Google Workspace CLI<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/blog/attention-residuals-explained">Attention residuals, explained<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/nvidia-nemotron-3-super-tutorial">NVIDIA Nemotron 3 Super<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/glm-5-turbo-tutorial">GLM-5 Turbo<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/tribe-v2-tutorial">Tribe v2<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/gemma-4-tutorial">Running Gemma 4 locally<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/microsoft-mai-models">Microsoft MAI models<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/opus-4-7-project">Claude Opus 4.7<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/blog/vision-banana-explained">Vision Banana, explained<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/deepseek-v4-api-tutorial">DeepSeek V4 API<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/cofounder-2-tutorial">Cofounder 2<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/antigravity-cli">Antigravity CLI<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/qwen-3-7-max-api-tutorial">Qwen 3.7 Max API<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/claude-opus-4-8-api-tutorial">Claude Opus 4.8 API<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/claude-code-connector-tutorial">Claude Code connectors<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/grok-build-vs-claude-code">Grok Build vs Claude Code<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/qwen-image-2-1-tutorial">Qwen-Image 2.1<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/mercury-3">Mercury 3<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/vllm-torchtpu-tutorial">VLLM on TorchTPU<i>DataCamp</i></a></li>
+<li><a href="https://www.datacamp.com/tutorial/gemini-decisions-api">Decision models vs generative models<i>DataCamp</i></a></li>
+<li><a href="https://wandb.ai/aashi/intelligent%20document%20processing%20(IDP)/reports/Untitled-Report--VmlldzoxNTUzMjczMQ">Intelligent document processing<i>W&amp;B</i></a></li>
+<li><a href="https://wandb.ai/aashi/Evaluating%20OCR%20DeepSeek%20models%20at%20structured%20data%20generation%20from%20PDF/reports/Untitled-Report--VmlldzoxNjAzOTE1NQ">Evaluating DeepSeek OCR on structured PDF extraction<i>W&amp;B</i></a></li>
+<li><a href="https://www.turingcollege.com/blog/context-engineering-guide">Context engineering, a practical guide<i>Turing</i></a></li>
+<li><a href="https://www.turingcollege.com/blog/evaluating-ai-agents-practical-guide">Evaluating AI agents<i>Turing</i></a></li>
+<li><a href="https://www.turingcollege.com/blog/building-a-rag-agent-for-research-paper-analysis-with-crewai">Building a RAG agent with CrewAI<i>Turing</i></a></li>
+<li><a href="https://www.turingcollege.com/blog/social-media-post-automation-with-n8n">Social-media automation with n8n<i>Turing</i></a></li>
+    </ul>
+</div></section>
+
+<footer class="colo" id="colophon"><div class="in">
+  <div>
+    <span class="kicker">Colophon</span>
+    <h2>Hiring someone to explain the hard part?</h2>
+    <p>Open to senior technical writing, developer relations and AI research communication. I write the piece, build the demo and run the benchmark — usually in that order, occasionally in reverse.</p>
+    <a class="mail" href="mailto:aashi.dutt3@gmail.com">aashi.dutt3@gmail.com</a>
+  </div>
+  <div class="social">
+    <a href="/blog">Archive <i>32 posts</i></a>
+    <a href="https://aashidutt.substack.com/">Substack <i>aashidutt</i></a>
+    <a href="https://github.com/AashiDutt">GitHub <i>AashiDutt</i></a>
+    <a href="https://www.linkedin.com/in/aashi-d-b5554a107">LinkedIn <i>aashi-d</i></a>
+    <a href="https://medium.com/@aashi-dutt3">Medium <i>@aashi-dutt3</i></a>
+    <a href="https://twitter.com/aashidutt">X <i>@aashidutt</i></a>
+    <a href="https://www.youtube.com/playlist?list=PL3drL6Caa2cW0qw3FMhX1e0KUHmbeFLyS">YouTube <i>Paper readings</i></a>
+  </div>
+  <div class="imprint" style="grid-column:1/-1">
+    <span>Aashi Dutt · Night Edition</span><span>Set in Newsreader &amp; Inter</span>
+  </div>
+</div></footer>
+</body>
+</html>

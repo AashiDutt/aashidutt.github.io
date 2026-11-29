@@ -1,0 +1,45 @@
+---
+layout: default
+title: Writing
+---
+<main id="main" class="site-main">
+
+{% if page.url == "/blog/" %}
+<div class="hero inner">
+    <p class="hero-text">{{ site.author.greetings }}</p>
+</div>        
+{% endif %}
+
+{% if page.url == "/blog/" %}
+<!-- Featured Posts Section -->
+<div id="featured-posts" class="featured-posts">
+    <div class="featured-title" style="font-size: 2rem; font-weight: bold; color: #333; text-align: left; margin-bottom: 1.5rem; padding-left: 2rem;">
+        Featured Projects
+    </div>
+    {% for post in site.posts limit: 4 %}
+    {% if post.featured == true %}
+    {% include featuredbox.html %}
+    {% endif %}
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- Pagination -->
+<div class="post-feed inner">
+    {% if page.url == "/blog/" %}
+    <div class="post-feed-title" style="font-size: 2rem; font-weight: bold; color: #333; text-align: left; margin-bottom: 1.5rem; padding-left: 2rem;">
+        Latest Articles
+    </div>
+    {% endif %}
+    <div class="post-feed inner-wide">
+        {% for post in paginator.posts %}
+            {% include postbox.html %}
+        {% endfor %}
+    </div>
+</div>
+<!-- Pagination-->
+{% include pagination.html %}
+{% if site.mailchimp_url %}
+    {% include newsletter-box.html %}
+{% endif %}
+</main>
