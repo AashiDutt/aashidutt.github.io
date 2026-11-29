@@ -1,34 +1,53 @@
 ---
-layout: page
+layout: night-page
 title: About
-
+kicker: Who is writing
+standfirst: AI technical writer and researcher. I take a model the week it ships, build something real with it, benchmark what it actually does, and write the piece a developer can follow.
+description: About Aashi Dutt — AI technical writer and researcher, Google Developer Expert in AI, author of 170+ developer tutorials and reproducible benchmarks.
 ---
 
-Hi there! 👋 I’m an **AI Technical Writer at DataCamp**, where I craft engaging content that bridges the gap between cutting-edge AI advancements and learners worldwide. Currently, I’m pursuing a **master’s degree in Computer Science** at **Georgia Institute of Technology**, specializing in **Machine Learning**. With 3+ years of experience spanning tech and non-tech roles, I’ve had the privilege of contributing as a **Founding AI Engineer** at a health-tech startup and as an **IoT Intern** at a Europe-based startup (**SenseGrass**). These diverse experiences have honed my ability to innovate and communicate in the rapidly evolving AI landscape.
+I write for developers who need to get something working. That usually means three jobs at once: building the demo, running the benchmark, and then writing the piece so that neither the build nor the numbers have to be taken on trust. **170+ tutorials, architecture deep-dives and benchmark reports** have come out of that loop so far.
 
-I’m a **Google Developer Expert in Machine Learning (Generative AI)** and a **3x Kaggle Expert**, passionate about sharing knowledge and empowering the AI/ML community. As the **Lead Organizer of the ML Chandigarh community**, I thrive on creating impactful connections and fostering learning opportunities. I also actively contribute through **Medium blogs under Gen AI publications** and **paper/book reading session videos on YouTube**, making complex AI topics accessible to all.
+Most recently I was **Senior Technical Content Writer and AI Researcher at [Mem0](https://mem0.ai/authors/aashi-dutt)**, writing about agent memory, context compaction and the economics of long context. The flagship context-compression breakdown was read 90,000 times; the benchmarks behind it showed a **97% cut in Claude Code's memory footprint** and **70× faster vector retrieval**, both shipped with the notebooks that reproduce them. I co-authored experiment-driven work with engineering teams at Docker, ScyllaDB and Hugging Face.
 
-My global perspective is enriched by being part of inspiring communities like **Women at MIT** and **Founder’s Voyage**, which fuel my passion for mentorship and community building. Guiding students, fostering innovation, and contributing to a global AI culture are at the heart of my mission. 
+I continue to write for **DataCamp** on contract, where I have published over 100 hands-on tutorials since 2024 — frontier LLMs, agent frameworks, multimodal models, and the inference-optimisation techniques that make any of it affordable: prompt caching, speculative decoding, quantisation, vLLM.
 
-When I’m not deep into AI, you’ll find me mentoring students, brainstorming the next big idea, or connecting people through technology. Let’s work together to build a future driven by curiosity, collaboration, and transformation! 🚀
+Before writing full time I was a **Founding AI Engineer** at MedEnGauge Healthcare, building real-time on-device health anomaly detection from the data pipeline through to inference, and an **IoT intern** at SenseGrass in France, where I built an NPK soil sensor and pitched in rounds that closed €200,000 in seed funding.
 
+I am a **[Google Developer Expert in AI](https://developers.google.com/profile/u/AashiDutt)** and a **[3× Kaggle Expert](https://www.kaggle.com/aashidutt3)**, I review machine-learning papers for **IEEE Access**, and I am the lead organiser of **[ML Chandigarh](https://www.commudle.com/communities/tfug-chandigarh)**. I have given more than 50 talks and workshops, including on stage at Google I/O.
 
 ### Timeline
 
-| Position                               | Company                           | Duration                |
-|:--------------------------------------:|:---------------------------------:|:-----------------------:|
-| AI Technical Writer (on contract)      | DataCamp                          | August 2024 - Present   |
-| Founding AI Engineer                   | MedEnGauge Healthcare Pvt Ltd     | Nov 2020 - Dec 2022     |
-| Internet of Things Intern              | SenseGrass                        | July 2020 - October 2020|
+<div class="tablewrap" markdown="1">
 
+| Position | Organisation | Duration |
+|:---|:---|:---|
+| Senior Technical Content Writer &amp; AI Researcher | Mem0 | March 2026 – October 2026 |
+| AI Technical Writer (on contract) | DataCamp | August 2024 – Present |
+| Founding AI Engineer | MedEnGauge Healthcare Pvt Ltd | November 2020 – December 2022 |
+| Internet of Things Intern | SenseGrass, France | July 2020 – October 2020 |
 
-### Achievements
-→ Recognized as [Google Developer Expert](https://developers.google.com/profile/u/AashiDutt) in Machine Learning (Gen AI)
+</div>
 
-→ Featured at [Google IO](https://www.youtube.com/watch?v=b4Gs-taU0Tk) for technical contributions 
+### Education
 
-→ Launched impactful projects like SciGemma and PharmaScan on [Github](https://github.com/AashiDutt)
+<div class="tablewrap" markdown="1">
 
-→ Transitioned to AI Technical Writer at [DataCamp](https://www.datacamp.com/portfolio/aashidutt3)
+| Qualification | Institution | Completed |
+|:---|:---|:---|
+| MS Computer Science, AI specialisation | Georgia Institute of Technology | 2026 |
+| B.Tech, Electronics &amp; Communication | Kurukshetra University | 2020 |
+| Deep Technology Bootcamp | Massachusetts Institute of Technology | 2019 |
 
-→ Project featured in [Gemma official cookbook](https://github.com/google-gemini/gemma-cookbook/tree/main/Gemma/Gemma-on-Android)
+</div>
+
+### Recognition
+
+- Recognised as a [Google Developer Expert](https://developers.google.com/profile/u/AashiDutt) in AI
+- [Featured at Google I/O 2024](https://www.youtube.com/watch?v=b4Gs-taU0Tk) for contributions to the open-source AI ecosystem
+- Project featured in Google's official [Gemma cookbook](https://github.com/google-gemini/gemma-cookbook/tree/main/Gemma/Gemma-on-Android)
+- Research paper reviewer, IEEE Access
+- 3× Kaggle Expert — notebooks, datasets and discussion
+- Qwen and Adaptation ambassador
+- Lead organiser, ML Chandigarh
+- Built and released [SciGemma and PharmaScan](https://github.com/AashiDutt) on GitHub

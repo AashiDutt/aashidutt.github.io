@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% if page.url == "/" %}{{ site.name }} &mdash; AI Technical Writer &amp; Researcher{% else %}{{ page.title }} &mdash; {{ site.name }}{% endif %}</title>
+<meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.meta_description }}{% endif %}">
+<link rel="canonical" href="{{ site.production_url }}{{ page.url }}">
+<link rel="icon" href="/assets/images/favicon.ico">
+<meta name="theme-color" content="#13141A">
+<meta property="og:type" content="{% if page.url == '/' %}profile{% else %}article{% endif %}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{% if page.url == '/' %}{{ site.name }} &mdash; AI Technical Writer &amp; Researcher{% else %}{{ page.title }}{% endif %}">
+<meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.meta_description }}{% endif %}">
+<meta property="og:url" content="{{ site.production_url }}{{ page.url }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@{{ site.twitter }}">
+<meta name="twitter:creator" content="@{{ site.twitter }}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/css/night.css">
+</head>
+<body>
+
+<header class="mast{% unless page.url == "/" %} compact{% endunless %}"><div class="in">
+{% if page.url == "/" %}
+  <div class="over"><span>Agent memory</span><span>·</span><span>Inference optimisation</span><span>·</span><span>Frontier models</span><span>·</span><span>170+ pieces in print</span></div>
+  <h1>Aashi <em>Dutt</em></h1>
+  <p class="under">AI technical writer and researcher. I take a model the week it ships, build something real with it, benchmark what it actually does, and write the piece a developer can follow.</p>
+  <nav><a href="#lead">The lead</a><a href="#mem0">Work</a><a href="#substack">Substack</a><a href="#contents">Writing</a><a href="#record">Record</a><a href="#stage">On stage</a><a href="#index">Full index</a><a href="#colophon">Contact</a></nav>
+{% else %}
+  <h1><a href="/">Aashi <em>Dutt</em></a></h1>
+  <nav><a href="/">Home</a><a href="/about">About</a><a href="/talks">Talks</a><a href="/blog">Writing</a><a href="/contact">Contact</a></nav>
+{% endif %}
+</div></header>
+
+{{ content }}
+
+<footer class="colo" id="colophon"><div class="in">
+  <div>
+    <span class="kicker">Colophon</span>
+    <h2>Hiring someone to explain the hard part?</h2>
+    <p>Open to senior technical writing, developer relations and AI research communication. I write the piece, build the demo and run the benchmark — usually in that order, occasionally in reverse.</p>
+    <a class="mail" href="mailto:aashi.dutt3@gmail.com">aashi.dutt3@gmail.com</a>
+  </div>
+  <div class="social">
+    <a href="/blog">Archive <i>32 posts</i></a>
+    <a href="https://aashidutt.substack.com/">Substack <i>aashidutt</i></a>
+    <a href="https://github.com/AashiDutt">GitHub <i>AashiDutt</i></a>
+    <a href="https://www.linkedin.com/in/aashi-d-b5554a107">LinkedIn <i>aashi-d</i></a>
+    <a href="https://medium.com/@aashi-dutt3">Medium <i>@aashi-dutt3</i></a>
+    <a href="https://twitter.com/aashidutt">X <i>@aashidutt</i></a>
+    <a href="https://www.youtube.com/playlist?list=PL3drL6Caa2cW0qw3FMhX1e0KUHmbeFLyS">YouTube <i>Paper readings</i></a>
+  </div>
+  <div class="imprint" style="grid-column:1/-1">
+    <span>Aashi Dutt · Night Edition</span><span>Set in Newsreader &amp; Inter</span>
+  </div>
+</div></footer>
+</body>
+</html>
