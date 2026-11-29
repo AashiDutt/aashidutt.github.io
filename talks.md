@@ -1,14 +1,15 @@
 ---
-layout: page
-title: Talks/Seminars/Workshops
-featured_image: /assets/images/talks.jpeg
+layout: night-page
+title: Talks, seminars and workshops
+kicker: On stage
+standfirst: I have given more than 50 talks and workshops — conferences, universities and community meetups — on large language models, Gemma and Gemini, LoRA, and getting AI onto the edge. Slides and recordings for all of them are below.
+description: Talks, seminars and workshops by Aashi Dutt, including Google I/O 2024, DevFest, Saarland University and the Build with AI roadshow.
+wide: true
 ---
+### Featured
+**[Google I/O 2024 — Developing for Indic languages: Gemma and Navarasa](https://www.youtube.com/watch?v=b4Gs-taU0Tk)** — watch the session.
 
-I love to learn from and meet a lot of new people specially in the tech industry through developer meetups, conferences, workshops etc. I also love to share my knowledge with the community through presentations on topics that I love and care about the most. All of my talks/sessions can be found below.
-# Featured
-[![Google IO 2024 - Developing for Indic languages | Gemma and Navarasa](https://img.youtube.com/vi/b4Gs-taU0Tk/0.jpg)](https://www.youtube.com/watch?v=b4Gs-taU0Tk)
-
-# Talks
+### Talks
 
 - Expert talk at DevFest Nagpur on 21 December, 2024 on the topic <b>Unveiling the mysteries of large language models</b>. <a href="https://github.com/AashiDutt/Talks-and-Presentations/blob/main/DevFest%20Nagpur%202024.pdf">Slide Deck</a>
 
@@ -40,7 +41,7 @@ I love to learn from and meet a lot of new people specially in the tech industry
 
 - Community talk at Chandigarh University, Punjab on 2 September, 2023 on the topic <b>AI for Edge with Keras</b>. <a href="https://github.com/AashiDutt/Talks-and-Presentations/blob/main/AI%20for%20Edge%20with%20Keras.pdf">Slide Deck</a>
 
-# YouTube Tutorials
+### YouTube tutorials
 
 Here are some of my YouTube playlists:
 
@@ -50,8 +51,8 @@ Here are some of my YouTube playlists:
 
 3. **[Blockchain Papers Summary](https://www.youtube.com/playlist?list=PL3drL6Caa2cWt9Z5VSqrHLI6XTmybnMrf)** - Summaries of key blockchain research papers for better understanding of the technology.
 
-# Organizer @MLChandigarh
+### Organiser, ML Chandigarh
 
 <a href="https://www.commudle.com/communities/tfug-chandigarh">TensorFlow User Group Chandigarh</a>
 
-<b>Note:</b> *If you are interested in inviting me as a speaker or discussing any topic in general, please feel free to reach out to me by dropping an email at <a href="aashi.dutt3@gmail.com">aashi.dutt3@gmail.com</a> or through the contact form.*
+<b>Note:</b> *If you are interested in inviting me as a speaker or discussing any topic in general, please feel free to reach out to me by dropping an email at <a href="mailto:aashi.dutt3@gmail.com">aashi.dutt3@gmail.com</a> or through the contact form.*
